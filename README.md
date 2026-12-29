@@ -31,7 +31,7 @@ It does not:
 
 ## Your data
 
-Your requests go from your assistant to the ONexpense server, and the answers go back to your assistant, whose own terms then apply to them. ONexpense records which tool was called, by which account, from which assistant, how long it took and whether it failed, with the error message. It does not record the content of your expenses for this purpose. See the [privacy policy](https://www.onexpense.com/en/privacy-policy/).
+Your requests go from your assistant to the ONexpense server, and the answers go back to your assistant, whose own terms then apply to them. ONexpense records which tool was called, by which account, from which assistant and its version, a transformed identifier that links the calls of one conversation, how long the call took and whether it failed, with the error message. It does not record the content of your expenses for this purpose. See the [privacy policy](https://www.onexpense.com/en/privacy-policy/).
 
 To end a connection, disconnect ONexpense in your assistant. Changing your ONexpense password also ends it, within the hour.
 

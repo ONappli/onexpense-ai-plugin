@@ -9,7 +9,7 @@ The goal is a report the user has checked, holding all their receipts of the per
 
 ## 1. Find the receipts
 
-1. Settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells.
+1. If the user only asks which receipts are not in a report yet and names no period, call `list_expenses` without dates until the last page, give the list and the total, and stop there. Otherwise settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells.
 2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now. An administrator of the company must set one; if `companies` is empty, the user must first join or create a company in ONexpense. If `limitedHistory` is true, only the expenses and reports created in the last 3 months are visible: when the period goes further back, say so and do not present the list as complete.
 3. Call `list_expenses` with `dateFrom` and `dateTo`. By default it returns the expenses that are in no report. Follow `nextCursor` until the last page.
 4. Call it again without dates, with `status` set to `analyzing`, then `analysis_failed`: those receipts carry the day they were uploaded, not their own date, so the first search can miss them.
@@ -37,7 +37,7 @@ Mileage expenses can be put in a report but not changed here. They are edited in
 
 1. Call `create_report` with a plain name, such as "November 2026", and the ids of the expenses. To complete an existing report, call `add_expenses_to_report`.
 2. If the result has a `notice`, tell the user. Some companies impose the name of their reports.
-3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, look at the expenses whose `amountToReimburse` is lower than their total. Name a company card only when `paidPersonally` is false. Otherwise give the reason written in the `managerComment` of the expense, such as a limit of the company. Without one, say that you cannot tell: it can be an expense allowance or an amount set by the manager.
+3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, look at the expenses whose `amountToReimburse` is lower than their total. Name a company card only when `paidPersonally` is false. Name a limit of the company only when the `managerComment` of the expense names it: that field can also hold what the manager wrote when refusing the expense, which does not explain the amount. In the other cases, say that you cannot tell: it can be an expense allowance or an amount set by the manager.
 
 ## 5. Submit, only with an explicit yes
 
