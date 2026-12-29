@@ -15,6 +15,7 @@ Call `list_reports_to_approve` and follow `nextCursor` until the last page. Give
 
 Call `get_report` for the reports the user wants to see, or for all of them when there are few. Look at:
 
+- `managerDecision` set to `rejected`: this expense was refused before. Give its `managerComment`;
 - two expenses with the same date and amount, in one report or across the reports read;
 - an amount far above the others of the same type;
 - a date outside the period the report is about, or on a weekend;
@@ -34,7 +35,7 @@ For each report: the employee, the total, what deserves a look with the merchant
 
 Both decisions send an e-mail to the employee.
 
-- `approve_report` approves the whole report and cannot be undone from here. Before calling it, name the employee and the total, and get a yes. "Approve them all" is a decision only for reports whose content the user has been shown.
+- `approve_report` approves the whole report and cannot be undone from here. Before calling it, name the employee and the total, and get a yes. If expenses of the report have `managerDecision` set to `rejected`, name them and say that approving the report approves them too. "Approve them all" is a decision only for reports whose content the user has been shown.
 - `reject_report` sends the report back so that the employee can fix it and submit it again. The `reason` reaches them exactly as written: draft it, show it, and send it once the user agrees. Say which expense is concerned and what to change.
 
 Decide one report at a time and give the resulting status. If a tool refuses because the report is no longer waiting, someone has already decided: say so and move on.

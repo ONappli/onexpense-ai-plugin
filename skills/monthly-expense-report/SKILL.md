@@ -9,12 +9,12 @@ The goal is a report the user has checked, holding all their receipts of the per
 
 ## 1. Find the receipts
 
-1. If the user only asks which receipts are not in a report yet and names no period, call `list_expenses` without dates until the last page, give the list and the total, and stop there. Otherwise settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells.
-2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now. An administrator of the company must set one; if `companies` is empty, the user must first join or create a company in ONexpense. If `limitedHistory` is true, only the expenses and reports created in the last 3 months are visible: when the period goes further back, say so and do not present the list as complete.
+1. Call `get_my_profile` for the currency, the approver and the limits of the account. If `limitedHistory` is true, the account has no licence: only the expenses and reports created in the last 3 months are visible, and changing or submitting may be refused. Say so, and never present a list as complete.
+2. If the user only asks which receipts are not in a report yet and names no period, call `list_expenses` without dates until the last page, give the list and the total in the currency of the account, and stop there. Otherwise settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells. If no company has an approver, a report can be prepared but not submitted: say so now. An administrator of the company must set one; if `companies` is empty, the user must first join or create a company in ONexpense.
 3. Call `list_expenses` with `dateFrom` and `dateTo`. By default it returns the expenses that are in no report. Follow `nextCursor` until the last page.
 4. Call it again without dates, with `status` set to `analyzing`, then `analysis_failed`: those receipts carry the day they were uploaded, not their own date, so the first search can miss them.
 5. If the period is over, call it once more with `dateFrom` set to the day after it and no `dateTo`. A receipt whose date could not be read carries the day it was read. Show the `to_review` receipts found this way apart, and ask which ones belong to the period.
-6. Call `list_reports` with `status` set to `draft`, then `rejected`. A report already started for the same period is completed, not duplicated.
+6. Call `list_reports` with `status` set to `draft`, then `rejected`. A report already started for the same period is completed, not duplicated. Read it with `get_report`: show the receipts it already holds with the new ones. If it was rejected, give its `managerComment` and the one of each expense whose `managerDecision` is `rejected`, so that the user fixes them before sending it again.
 
 ## 2. Show what was found
 

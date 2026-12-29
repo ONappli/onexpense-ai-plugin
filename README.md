@@ -2,7 +2,7 @@
 
 ONexpense manages the expenses that employees pay for their company. This plugin connects your AI assistant to your ONexpense account, so that you can prepare your expense report, or go through the ones of your team, in a conversation.
 
-You need an ONexpense account. The first time, your assistant opens an ONexpense page where you sign in and allow the connection. The assistant never sees your password.
+You need an ONexpense account. Without a licence, it only shows the last 3 months, and changes may be refused. The first time, your assistant opens an ONexpense page where you sign in and allow the connection. The assistant never sees your password.
 
 ## What you can ask
 
