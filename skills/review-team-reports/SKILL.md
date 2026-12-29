@@ -20,7 +20,7 @@ Call `get_report` for the reports the user wants to see, or for all of them when
 - a date outside the period the report is about, or on a weekend;
 - `status` set to `to_review`: the values were read automatically and the employee did not check them;
 - an expense without a type, or without a comment where the manager usually wants one, such as the guests of a meal;
-- `total` and `amountToReimburse` that differ: part was paid with a company card, or a limit of the company applied.
+- `total` and `amountToReimburse` that differ: part was paid with a company card (`paidPersonally` is false), or an expense allowance, a limit of the company or an amount set by a manager applied. Name the card only when `paidPersonally` is false.
 
 These are questions to ask, not faults. Say what you see and let the manager judge. Do not state a rule of the company that the user did not give you.
 

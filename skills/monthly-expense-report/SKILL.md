@@ -10,10 +10,11 @@ The goal is a report the user has checked, holding all their receipts of the per
 ## 1. Find the receipts
 
 1. Settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells.
-2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now, an administrator of the company must set one.
+2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now. An administrator of the company must set one; if `companies` is empty, the user must first join or create a company in ONexpense.
 3. Call `list_expenses` with `dateFrom` and `dateTo`. By default it returns the expenses that are in no report. Follow `nextCursor` until the last page.
-4. Call it again without dates, with `status` set to `analyzing`, then `analysis_failed`: those receipts may have no date yet, so the first search misses them.
-5. Call `list_reports` with `status` set to `draft`, then `rejected`. A report already started for the same period is completed, not duplicated.
+4. Call it again without dates, with `status` set to `analyzing`, then `analysis_failed`: those receipts carry the day they were uploaded, not their own date, so the first search can miss them.
+5. If the period is over, call it once more with `dateFrom` set to the day after it and no `dateTo`. A receipt whose date could not be read carries the day it was read. Show the `to_review` receipts found this way apart, and ask which ones belong to the period.
+6. Call `list_reports` with `status` set to `draft`, then `rejected`. A report already started for the same period is completed, not duplicated.
 
 ## 2. Show what was found
 
@@ -36,7 +37,7 @@ Mileage expenses can be put in a report but not changed here. They are edited in
 
 1. Call `create_report` with a plain name, such as "November 2026", and the ids of the expenses. To complete an existing report, call `add_expenses_to_report`.
 2. If the result has a `notice`, tell the user. Some companies impose the name of their reports.
-3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, the difference comes from expenses paid with a company card or from the limits of the company.
+3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, look at the expenses whose `amountToReimburse` is lower than their total. Name a company card only when `paidPersonally` is false. Otherwise the reason can be an expense allowance, a limit of the company or an amount set by the manager: say that you cannot tell which.
 
 ## 5. Submit, only with an explicit yes
 
