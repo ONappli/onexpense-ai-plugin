@@ -1,0 +1,51 @@
+---
+name: monthly-expense-report
+description: Prepares the user's own ONexpense expense report for a month, a trip or a project, from the receipts already in their account, and submits it once they agree. Use when the user asks to prepare, complete or send their expense report, or asks which of their receipts are not in a report yet. Not for approving the reports of other people.
+---
+
+# Prepare an expense report
+
+The goal is a report the user has checked, holding all their receipts of the period and nothing else.
+
+## 1. Find the receipts
+
+1. Settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells.
+2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now, an administrator of the company must set one.
+3. Call `list_expenses` with `dateFrom` and `dateTo`. By default it returns the expenses that are in no report. Follow `nextCursor` until the last page.
+4. Call it again without dates, with `status` set to `analyzing`, then `analysis_failed`: those receipts may have no date yet, so the first search misses them.
+5. Call `list_reports` with `status` set to `draft`, then `rejected`. A report already started for the same period is completed, not duplicated.
+
+## 2. Show what was found
+
+Give a short table: date, merchant, type, amount, status. Then the total in the currency of the account, using `totalInAccountCurrency` for the receipts in another currency.
+
+Point out, without correcting anything yet:
+
+- `to_review`: read automatically, never checked by the user. Ask them to confirm the date, merchant, amount and type.
+- `analyzing`: cannot be put in a report yet. Suggest coming back in a few minutes.
+- `analysis_failed`: the fields must be entered before it can be put in a report.
+- two receipts with the same date and amount, a missing type, a date far from the others.
+
+## 3. Correct
+
+Call `update_expense` only with values the user gave or confirmed. Take the type code from `list_expense_types`. Never guess an amount, a VAT rate or a merchant: ask, or leave the expense out of the report and say so.
+
+Mileage expenses can be put in a report but not changed here. They are edited in the ONexpense app.
+
+## 4. Create the report
+
+1. Call `create_report` with a plain name, such as "November 2026", and the ids of the expenses. To complete an existing report, call `add_expenses_to_report`.
+2. If the result has a `notice`, tell the user. Some companies impose the name of their reports.
+3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, the difference comes from expenses paid with a company card or from the limits of the company.
+
+## 5. Submit, only with an explicit yes
+
+Submitting sends an e-mail to the manager and locks the report until they decide. Say who will receive it and ask. A request to "prepare" a report is not an agreement to send it.
+
+After a yes, call `submit_report`. If the user belongs to several companies, ask which one the report is for and pass `companyId`. Then report the status and the `notice` returned.
+
+## Limits to state plainly
+
+- A receipt that is not in ONexpense cannot be added from the conversation, even as an attached photo. It is added in the mobile app or on the web, then it appears in `list_expenses`.
+- Nothing can be deleted from here. An expense can only be taken out of a report.
+- When a tool refuses, give its reason to the user rather than trying again with other values.

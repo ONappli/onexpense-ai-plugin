@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "onexpense": {
+      "type": "http",
+      "url": "https://app.onexpense.com/mcp"
+    }
+  }
+}

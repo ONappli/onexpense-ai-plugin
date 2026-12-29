@@ -1,0 +1,15 @@
+{
+  "name": "onexpense",
+  "displayName": "ONexpense",
+  "version": "1.0.0",
+  "description": "Prepare, submit and approve expense reports in ONexpense from your assistant, with the receipts already in your account.",
+  "author": {
+    "name": "ONappli",
+    "email": "support@onexpense.com",
+    "url": "https://www.onexpense.com"
+  },
+  "homepage": "https://www.onexpense.com/en/developers/",
+  "privacyPolicyUrl": "https://www.onexpense.com/en/privacy-policy/",
+  "license": "MIT",
+  "keywords": ["expenses", "expense reports", "receipts", "approval", "finance", "notes de frais"]
+}
