@@ -19,12 +19,12 @@ Call `get_report` for the reports the user wants to see, or for all of them when
 - an amount far above the others of the same type;
 - a date outside the period the report is about, or on a weekend;
 - `status` set to `to_review`: the values were read automatically and the employee did not check them;
-- an expense without a type, or without a comment where the manager usually wants one, such as the guests of a meal;
-- `total` and `amountToReimburse` that differ: part was paid with a company card (`paidPersonally` is false), or an expense allowance, a limit of the company or an amount set by a manager applied. Name the card only when `paidPersonally` is false.
+- an expense without a type;
+- `total` and `amountToReimburse` that differ: part was paid with a company card (`paidPersonally` is false), or an expense allowance, a limit of the company or an amount set by a manager applied. Name the card only when `paidPersonally` is false, and a limit when the `managerComment` of the expense names it.
 
 These are questions to ask, not faults. Say what you see and let the manager judge. Do not state a rule of the company that the user did not give you.
 
-The image of a receipt is not available here. If the manager needs it, they open the report in ONexpense.
+The image of a receipt, the guests of a meal and the custom fields of the company are not available here. Never report them as missing: if the manager needs them, they open the report in ONexpense.
 
 ## 3. Summarise
 

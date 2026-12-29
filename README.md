@@ -10,7 +10,7 @@ You need an ONexpense account. The first time, your assistant opens an ONexpense
 - "Prepare my expense report for November and show it to me before sending it."
 - "Change the type of my hotel receipt in Lyon."
 - "Go through the expense reports waiting for my approval."
-- "Send this report back to Camille: the restaurant receipt has no guests."
+- "Send this report back to Camille: the restaurant receipt is there twice."
 
 ## What is inside
 

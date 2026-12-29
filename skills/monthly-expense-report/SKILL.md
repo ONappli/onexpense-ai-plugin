@@ -10,7 +10,7 @@ The goal is a report the user has checked, holding all their receipts of the per
 ## 1. Find the receipts
 
 1. Settle the period or the trip. If the user said "this month" or named a month, use it. Ask only when nothing tells.
-2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now. An administrator of the company must set one; if `companies` is empty, the user must first join or create a company in ONexpense.
+2. Call `get_my_profile` for the currency and the approver. If no company has an approver, a report can be prepared but not submitted: say so now. An administrator of the company must set one; if `companies` is empty, the user must first join or create a company in ONexpense. If `limitedHistory` is true, only the expenses and reports created in the last 3 months are visible: when the period goes further back, say so and do not present the list as complete.
 3. Call `list_expenses` with `dateFrom` and `dateTo`. By default it returns the expenses that are in no report. Follow `nextCursor` until the last page.
 4. Call it again without dates, with `status` set to `analyzing`, then `analysis_failed`: those receipts carry the day they were uploaded, not their own date, so the first search can miss them.
 5. If the period is over, call it once more with `dateFrom` set to the day after it and no `dateTo`. A receipt whose date could not be read carries the day it was read. Show the `to_review` receipts found this way apart, and ask which ones belong to the period.
@@ -29,7 +29,7 @@ Point out, without correcting anything yet:
 
 ## 3. Correct
 
-Call `update_expense` only with values the user gave or confirmed. Take the type code from `list_expense_types`. Never guess an amount, a VAT rate or a merchant: ask, or leave the expense out of the report and say so.
+Call `update_expense` only with values the user gave or confirmed, and send only the fields that change. Send `totalAmount` only when the amount itself is corrected: it recalculates the VAT, and is refused without `vatLines` when the receipt has several rates. To record a receipt the user confirmed as it is, send its merchant alone: saving marks it as verified. Take the type code from `list_expense_types`. Never guess an amount, a VAT rate or a merchant: ask, or leave the expense out of the report and say so.
 
 Mileage expenses can be put in a report but not changed here. They are edited in the ONexpense app.
 
@@ -37,13 +37,13 @@ Mileage expenses can be put in a report but not changed here. They are edited in
 
 1. Call `create_report` with a plain name, such as "November 2026", and the ids of the expenses. To complete an existing report, call `add_expenses_to_report`.
 2. If the result has a `notice`, tell the user. Some companies impose the name of their reports.
-3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, look at the expenses whose `amountToReimburse` is lower than their total. Name a company card only when `paidPersonally` is false. Otherwise the reason can be an expense allowance, a limit of the company or an amount set by the manager: say that you cannot tell which.
+3. Show the name, the number of expenses, `total` and `amountToReimburse`. When the two differ, look at the expenses whose `amountToReimburse` is lower than their total. Name a company card only when `paidPersonally` is false. Otherwise give the reason written in the `managerComment` of the expense, such as a limit of the company. Without one, say that you cannot tell: it can be an expense allowance or an amount set by the manager.
 
 ## 5. Submit, only with an explicit yes
 
-Submitting sends an e-mail to the manager and locks the report until they decide. Say who will receive it and ask. A request to "prepare" a report is not an agreement to send it.
+Submitting sends an e-mail to the manager and locks the report until they decide. If the user belongs to several companies, first ask which one the report is for: the approver depends on it. Then say who will receive it and ask. A request to "prepare" a report is not an agreement to send it.
 
-After a yes, call `submit_report`. If the user belongs to several companies, ask which one the report is for and pass `companyId`. Then report the status and the `notice` returned.
+After a yes, call `submit_report`, with the `companyId` chosen when there are several. Then report the status, the `notice` and the `amountToReimburse` returned. The limits of the company are applied at that moment: if the amount is lower than before, say so and name the expenses concerned, with the reason in their `managerComment`.
 
 ## Limits to state plainly
 
