@@ -10,6 +10,10 @@
   },
   "icon": "./.claude-plugin/icon.png",
   "homepage": "https://www.onexpense.com/en/developers/",
+  "repository": "https://github.com/ONappli/onexpense-ai-plugin",
+  "documentationUrl": "https://www.onexpense.com/en/developers/",
+  "supportUrl": "https://www.onexpense.com/en/contact/",
+  "termsOfServiceUrl": "https://www.onexpense.com/en/terms-of-use/",
   "privacyPolicyUrl": "https://www.onexpense.com/en/privacy-policy/",
   "license": "MIT",
   "keywords": ["expenses", "expense reports", "receipts", "approval", "finance", "notes de frais"]
