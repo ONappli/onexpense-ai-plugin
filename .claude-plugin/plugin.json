@@ -8,6 +8,7 @@
     "email": "support@onexpense.com",
     "url": "https://www.onexpense.com"
   },
+  "icon": "./assets/logo.png",
   "homepage": "https://www.onexpense.com/en/developers/",
   "privacyPolicyUrl": "https://www.onexpense.com/en/privacy-policy/",
   "license": "MIT",
